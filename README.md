@@ -10,7 +10,7 @@ Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese 
 
 | Plugin | Para quién | Skills |
 |---|---|---|
-| `base` | Todos los desarrolladores | `flujo-git`, `tests-unitarios`, `explicar-cambios`, `documentar-proyecto`, `cambios-bd`, `secretos` |
+| `base` | Todos los desarrolladores | `flujo-git`, `tests-unitarios`, `explicar-cambios`, `documentar-proyecto`, `cambios-bd`, `secretos`, `anonimizar-datos` |
 | `sap-btp` | Quien trabaje en SAP BTP | `btp-proyectos`, `sap-ai-core` |
 | `ia-apps` | Quien haga aplicaciones con IA | `consumo-ia`, `rag-pgvector` |
 | `ia-local` | Quien quiera ahorrar tokens con un modelo en su equipo | `delegar-local` |
@@ -23,6 +23,7 @@ Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese 
 | `documentar-proyecto` | Qué documentos lleva un proyecto y cuándo se actualiza cada uno |
 | `cambios-bd` | Migraciones de PostgreSQL seguras y documentadas |
 | `secretos` | Evita que las credenciales acaben en Git o en los logs, y qué hacer si ya están |
+| `anonimizar-datos` | Oculta la información sensible antes de que llegue a una IA, con un script que se ejecuta en tu equipo |
 | `btp-proyectos` | Persistencia, entornos y CI/CD en SAP BTP Cloud Foundry |
 | `sap-ai-core` | Llamadas a modelos de SAP AI Core: token, parámetros, reintentos y streaming |
 | `consumo-ia` | Registro de tokens, coste y latencia de cada llamada a una IA |
@@ -46,6 +47,8 @@ Repite el segundo comando con `sap-btp`, `ia-apps` o `ia-local` si los necesitas
 
 `ia-local` necesita además Docker, Python y un modelo descargado. Sigue su
 [guía de instalación](plugins/ia-local/skills/delegar-local/references/instalacion.md).
+
+`anonimizar-datos` necesita Python 3.8 o posterior, sin instalar nada más.
 
 ## Usar
 
@@ -71,7 +74,7 @@ Para que se haga solo, activa la actualización automática en `/plugin`, pesta�
 
 1. Comprueba que sirve a más de un proyecto y que no hay otra que ya lo cubra.
 2. Crea una rama y la carpeta `plugins/<plugin>/skills/<nombre>/` con su `SKILL.md`.
-3. Valida el paquete con `claude plugin validate .`
+3. Valida el paquete con `claude plugin validate .` Si tocas un script, pasa los tests: `py -3 -m unittest discover -s tests` (`python3` en macOS y Linux).
 4. Pruébala en una sesión con `claude --plugin-dir plugins/<plugin>`: pide una tarea sin nombrar la skill y mira si se activa.
 5. Abre una Merge Request. Lo que se fusiona en `main` llega a todos.
 
