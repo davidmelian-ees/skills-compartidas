@@ -73,10 +73,10 @@ DETECTORES = [
     (CREDENCIAL, re.compile(_CLAVE + r"(?P<q>[\"'])(?P<v>.+?)(?P=q)"), None),
     (CREDENCIAL, re.compile(_CLAVE + r"(?P<v>[^\s\"'\[][^\s\"']{2,})"), None),
     (CREDENCIAL, re.compile(r"(?i)\bbearer\s+(?P<v>[\w.~+/=-]{12,})"), None),
-    ("EMAIL", re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)+"), None),
+    ("EMAIL", re.compile(r"[\w.+-]+@(?:[\w-]+\.)+[^\W\d_]{2,}"), None),
     ("IBAN", re.compile(r"\bES\d{2}(?:[ -]?\d{4}){5}\b", re.I), None),
     ("IBAN", re.compile(r"\b[A-Z]{2}\d{2}(?:[ ]?[A-Z0-9]{4}){2,7}(?:[ ]?[A-Z0-9]{1,3})?\b"), _iban_valido),
-    ("TARJETA", re.compile(r"(?<![\d.,])\d(?:[ -]?\d){12,18}(?![\d]|[.,]\d)"), _tarjeta_valida),
+    ("TARJETA", re.compile(r"(?<![\d.,])(?:[3-6]|2(?=[2-7]))(?:[ -]?\d){12,18}(?![\d]|[.,]\d)"), _tarjeta_valida),
     # En minúscula solo si va pegada o con guion: "20260312 a las 10" no es un DNI.
     ("DNI", re.compile(r"\b(?:\d{2}\.?\d{3}\.?\d{3}|[XYZxyz][ -]?\d{7})(?:[ -]?[A-Z]|-?[a-z])\b"), None),
     ("CIF", re.compile(r"\b[ABCDEFGHJNPQRSUVW][ -]?\d{7}[0-9A-J]\b"), None),
@@ -204,10 +204,10 @@ class Marcador:
         return self._por_valor[clave]
 
 
-def anonimizar(texto: str, marcador: Marcador, terminos=()) -> str:
+def anonimizar(texto: str, marcador: Marcador, terminos=(), detector=detectar) -> str:
     marcador.reservar(texto)
     salida, pos = [], 0
-    for ini, fin, tipo, valor in detectar(texto, terminos):
+    for ini, fin, tipo, valor in detector(texto, terminos):
         salida += [texto[pos:ini], marcador.marca(tipo, valor)]
         pos = fin
     return "".join(salida) + texto[pos:]

@@ -51,7 +51,7 @@ class Detectores(unittest.TestCase):
         for texto in ("Total: 1.234.567,89 euros", "pedido 1234567890123", "versión 1.2.3", "2026-03-12 10:15:00",
                       "importe 612345678,90", "IP no válida 999.1.1.1", "código 300.12.400.5",
                       "uuid 3f2504e0-4f89-41d3-9a0c-0305e82c3301",
-                      "el 20260312 a las 10", "max_tokens: 4096", "son 12345678 y 87654321 e incluso más"):
+                      "el 20260312 a las 10", "lodash@4.17.21", "20260312101500", "max_tokens: 4096", "son 12345678 y 87654321 e incluso más"):
             with self.subTest(texto=texto):
                 self.assertEqual(limpiar(texto), texto)
 
