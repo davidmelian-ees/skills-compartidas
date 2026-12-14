@@ -1,0 +1,29 @@
+{
+  "name": "skills-compartidas",
+  "description": "Skills de uso general para los equipos de desarrollo",
+  "owner": {
+    "name": "Equipo de desarrollo"
+  },
+  "plugins": [
+    {
+      "name": "base",
+      "source": "./plugins/base",
+      "description": "Forma de trabajar común a todos los desarrolladores: Git, tests, documentación, base de datos, secretos y explicación de cambios"
+    },
+    {
+      "name": "sap-btp",
+      "source": "./plugins/sap-btp",
+      "description": "Aplicaciones en SAP BTP Cloud Foundry: persistencia, entornos, CI/CD con tests y llamadas a SAP AI Core"
+    },
+    {
+      "name": "ia-apps",
+      "source": "./plugins/ia-apps",
+      "description": "Aplicaciones con IA: registro de consumo y RAG con PostgreSQL y pgvector"
+    },
+    {
+      "name": "ia-local",
+      "source": "./plugins/ia-local",
+      "description": "Delegar documentación en un modelo local con Ollama para ahorrar tokens. Requiere Docker y Python"
+    }
+  ]
+}

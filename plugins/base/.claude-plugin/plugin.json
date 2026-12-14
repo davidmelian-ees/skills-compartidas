@@ -1,0 +1,7 @@
+{
+  "name": "base",
+  "description": "Forma de trabajar común a todos los desarrolladores: Git, tests, documentación, base de datos, secretos y explicación de cambios",
+  "author": {
+    "name": "Equipo de desarrollo"
+  }
+}

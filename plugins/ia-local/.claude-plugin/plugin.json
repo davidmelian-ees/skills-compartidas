@@ -1,0 +1,7 @@
+{
+  "name": "ia-local",
+  "description": "Delegar documentación en un modelo local con Ollama para ahorrar tokens. Requiere Docker y Python",
+  "author": {
+    "name": "Equipo de desarrollo"
+  }
+}

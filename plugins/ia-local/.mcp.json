@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "local-ai": {
+      "command": "${LOCAL_AI_PYTHON:-python}",
+      "args": [
+        "${CLAUDE_PLUGIN_ROOT}/mcp_local_ai/server.py"
+      ]
+    }
+  }
+}

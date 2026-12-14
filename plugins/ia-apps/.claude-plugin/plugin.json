@@ -1,0 +1,7 @@
+{
+  "name": "ia-apps",
+  "description": "Aplicaciones con IA: registro de consumo y RAG con PostgreSQL y pgvector",
+  "author": {
+    "name": "Equipo de desarrollo"
+  }
+}
