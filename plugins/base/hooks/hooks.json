@@ -26,7 +26,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Read|Bash|PowerShell|Grep",
+        "matcher": "Read|Bash|PowerShell|Grep|read_bash|read_powershell",
         "hooks": [
           {
             "type": "command",

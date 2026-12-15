@@ -22,6 +22,8 @@ instalación están en `README.md`.
 - **El hook es más estricto que el script:** nadie revisa cada cambio, así que exige la letra correcta del DNI, ignora dominios de ejemplo y solo trata nueve cifras seguidas como teléfono si hay contexto. Sin eso, cambiaba tamaños de fichero.
 - **Si el hook falla al revisar, no se envía.** Sin Python sí deja pasar, con un aviso visible, para no bloquear a quien no lo tiene.
 - **Los comandos fallidos no se pueden limpiar:** Claude Code ignora `updatedToolOutput` en `PostToolUseFailure` (comprobado en la 2.1.168). Solo se avisa.
+- **Un solo hook para Claude Code y Copilot CLI:** Copilot lee el mismo `hooks/hooks.json`, con los nombres de herramienta de Claude, pero otros campos (`tool_result`, `path`, `modifiedResult`…). `guardia_datos.py` lo reconoce por `COPILOT_CLI=1` y traduce la entrada y la salida. Comprobado con Copilot CLI 1.0.85 y un modelo falso local.
+- **En Copilot el mensaje se reescribe en vez de frenarse:** acepta `modifiedPrompt`. También deja limpiar la salida de los comandos fallidos, porque los trata como correctos.
 - **El hook no toca los conectores MCP:** con marcas no se podría enviar un correo ni asignar una tarea.
 - **Modelo local solo con `ANONIMIZAR_DATOS=no`:** una dirección `localhost` puede ser un proxy hacia la nube.
 

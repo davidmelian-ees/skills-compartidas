@@ -10,10 +10,10 @@ limpiarlo llega tarde.
 
 ## Lo que ya se hace solo
 
-El plugin revisa cada sesión en el propio equipo y cambia correos, DNI/NIE, IBAN, tarjetas, teléfonos y números
+El plugin revisa cada sesión de Claude Code o de Copilot CLI en el propio equipo y cambia correos, DNI/NIE, IBAN, tarjetas, teléfonos y números
 de la Seguridad Social por marcas:
 
-- **Mensajes:** si llevan datos, no se envían. La persona recibe la versión limpia para copiarla. Lo mismo con `@fichero`.
+- **Mensajes:** si llevan datos, no se envían y la persona recibe la versión limpia. En Copilot se envían ya anonimizados. Un `@fichero` con datos se frena en los dos.
 - **Lo que devuelven `Read`, `Grep`, `Bash` y `PowerShell`:** llega ya con marcas.
 - **Escrituras:** se rechaza la que pisaría un dato real con una marca.
 
@@ -22,7 +22,7 @@ Si ves una marca, trabaja con ella: no busques el valor por otro camino.
 **No cubre**, y ahí la responsabilidad es tuya:
 
 - Nombres, direcciones y empresas, salvo los que la persona apunte en `~/.anonimizar/terminos.txt`.
-- Comandos que terminan con error: su salida llega entera. Lee los ficheros con datos usando `Read`, no con comandos.
+- En Claude Code, comandos que terminan con error: su salida llega entera. Lee los ficheros con datos usando `Read`, no con comandos.
 - Conectores MCP (correo, Jira, bases de datos), imágenes, PDF y adjuntos.
 
 ## Modelos locales
