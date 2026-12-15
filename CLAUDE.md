@@ -1,6 +1,6 @@
 # Skills compartidas
 
-Marketplace de plugins de Claude Code. Solo contiene skills útiles para varios proyectos. El uso y la
+Marketplace de plugins de Claude Code, que también instala GitHub Copilot CLI. Solo contiene skills útiles para varios proyectos. El uso y la
 instalación están en `README.md`.
 
 ## Estructura

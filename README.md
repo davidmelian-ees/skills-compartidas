@@ -1,12 +1,18 @@
 # Skills compartidas
 
-Skills de Claude Code de uso general para los equipos de desarrollo. Una skill es un fichero con
-instrucciones que Claude carga solo cuando la tarea lo pide: cómo hacer un commit, cómo preparar una
-migración, cómo desplegar en BTP.
+Skills de uso general para los equipos de desarrollo, que sirven igual en **Claude Code** y en **GitHub
+Copilot CLI**. Una skill es un fichero con instrucciones que el asistente carga solo cuando la tarea lo pide:
+cómo hacer un commit, cómo preparar una migración, cómo desplegar en BTP.
 
 Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese proyecto.
 
 ## Qué hay
+
+Las skills van agrupadas en plugins. Cada persona instala solo los que necesita.
+
+- **`base`, para todos:** la forma común de trabajar. Git, tests, documentación, cambios de base de datos,
+  secretos y anonimización de datos personales antes de usar la IA.
+- **Específicos:** `sap-btp`, `ia-apps` e `ia-local`, para quien trabaje en esos temas.
 
 | Plugin | Para quién | Skills |
 |---|---|---|
@@ -32,8 +38,10 @@ Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese 
 
 ## Instalar
 
-Hace falta Claude Code y acceso de lectura a este repositorio con tus credenciales de Git. Se ejecuta una
-vez, en una terminal:
+Hace falta acceso de lectura a este repositorio con tus credenciales de Git. Se ejecuta una vez, en una
+terminal.
+
+### Con Claude Code
 
 ```powershell
 claude plugin marketplace add https://github.com/davidmelian-ees/skills-compartidas.git
@@ -63,6 +71,8 @@ copilot plugin marketplace add davidmelian-ees/skills-compartidas
 copilot plugin install base@skills-compartidas
 ```
 
+Repite el segundo comando con `sap-btp` o `ia-apps` si los necesitas. `ia-local` solo está probado en Claude Code.
+
 Probado con Copilot CLI 1.0.85 en Windows. En la extensión de VS Code no está probado y, según su
 documentación, los hooks de un plugin solo se ejecutan si un administrador lo permite. El agente de Copilot
 en la nube no carga plugins.
@@ -83,8 +93,8 @@ Reduce el riesgo, pero no garantiza que no se escape nada ni sustituye las norma
 
 ## Usar
 
-No hay que hacer nada: Claude elige la skill según lo que le pidas. Para forzar una, escribe su nombre con
-el del plugin delante, por ejemplo `/base:flujo-git`.
+No hay que hacer nada: el asistente elige la skill según lo que le pidas. En Claude Code, para forzar una, escribe su
+nombre con el del plugin delante, por ejemplo `/base:flujo-git`.
 
 Las normas de un proyecto, en su `CLAUDE.md`, concretan lo que aquí es general: nombres de rama,
 organización de Cloud Foundry, esquema de base de datos.
@@ -100,6 +110,16 @@ claude plugin update base@skills-compartidas
 ```
 
 Para que se haga solo, activa la actualización automática en `/plugin`, pestaña Marketplaces.
+
+En Copilot CLI:
+
+```powershell
+copilot plugin marketplace update skills-compartidas
+```
+
+```powershell
+copilot plugin update base@skills-compartidas
+```
 
 ## Añadir o cambiar una skill
 
