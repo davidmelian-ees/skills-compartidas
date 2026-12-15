@@ -8,6 +8,8 @@ instalación están en `README.md`.
 - `.claude-plugin/marketplace.json`: lista de plugins.
 - `plugins/<plugin>/.claude-plugin/plugin.json`: nombre y descripción del plugin.
 - `plugins/<plugin>/skills/<skill>/SKILL.md`: la skill. El detalle largo, en `references/`.
+- `plugins/base/hooks/`: anonimización automática. Usa el detector de `skills/anonimizar-datos/scripts/`.
+- `tests/`: tests de los scripts y los hooks, con `unittest`.
 - `plugins/ia-local/`: lleva además un servidor MCP, hooks y `docker-compose.yml`.
 
 ## Decisiones
@@ -16,6 +18,12 @@ instalación están en `README.md`.
 - **Sin `version` en `plugin.json`:** así cada commit en `main` cuenta como novedad. Con versión fija, los cambios no llegan hasta subirla. El aviso de `claude plugin validate` es esperado.
 - **`ia-local` usa `LOCAL_AI_PYTHON`:** en Windows, `python` suele ser el acceso directo a la Microsoft Store.
 - **Hooks de `ia-local`:** las herramientas de un plugin se llaman `mcp__plugin_ia-local_local-ai__*`, por eso el filtro es `mcp__.*local-ai__.*`.
+- **`anonimizar-datos` lleva script propio:** si la IA leyera el fichero para limpiarlo, los datos ya habrían salido del equipo. Por eso nunca imprime un valor, ni en los errores, y solo usa la biblioteca estándar.
+- **El hook es más estricto que el script:** nadie revisa cada cambio, así que exige la letra correcta del DNI, ignora dominios de ejemplo y solo trata nueve cifras seguidas como teléfono si hay contexto. Sin eso, cambiaba tamaños de fichero.
+- **Si el hook falla al revisar, no se envía.** Sin Python sí deja pasar, con un aviso visible, para no bloquear a quien no lo tiene.
+- **Los comandos fallidos no se pueden limpiar:** Claude Code ignora `updatedToolOutput` en `PostToolUseFailure` (comprobado en la 2.1.168). Solo se avisa.
+- **El hook no toca los conectores MCP:** con marcas no se podría enviar un correo ni asignar una tarea.
+- **Modelo local solo con `ANONIMIZAR_DATOS=no`:** una dirección `localhost` puede ser un proxy hacia la nube.
 
 ## Normas para las skills
 

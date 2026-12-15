@@ -66,5 +66,6 @@ consumidos. Los fragmentos se parten a mitad de línea: acumula en un buffer y p
 
 ## Además
 
+- Anonimiza aquí lo que se envía, antes de la llamada (skill `anonimizar-datos`, plugin `base`).
 - Registra tokens, modelo y latencia de cada llamada, también de las auxiliares (skill `consumo-ia`, plugin `ia-apps`).
 - Tests sin red, con respuestas guardadas: caso normal, 429 y después bien, reintentos agotados y GPT-5 sin `temperature`.

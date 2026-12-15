@@ -10,7 +10,7 @@ Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese 
 
 | Plugin | Para quién | Skills |
 |---|---|---|
-| `base` | Todos los desarrolladores | `flujo-git`, `tests-unitarios`, `explicar-cambios`, `documentar-proyecto`, `cambios-bd`, `secretos` |
+| `base` | Todos los desarrolladores | `flujo-git`, `tests-unitarios`, `explicar-cambios`, `documentar-proyecto`, `cambios-bd`, `secretos`, `anonimizar-datos` |
 | `sap-btp` | Quien trabaje en SAP BTP | `btp-proyectos`, `sap-ai-core` |
 | `ia-apps` | Quien haga aplicaciones con IA | `consumo-ia`, `rag-pgvector` |
 | `ia-local` | Quien quiera ahorrar tokens con un modelo en su equipo | `delegar-local` |
@@ -23,6 +23,7 @@ Aquí va lo que sirve a varios proyectos. Lo específico de uno se queda en ese 
 | `documentar-proyecto` | Qué documentos lleva un proyecto y cuándo se actualiza cada uno |
 | `cambios-bd` | Migraciones de PostgreSQL seguras y documentadas |
 | `secretos` | Evita que las credenciales acaben en Git o en los logs, y qué hacer si ya están |
+| `anonimizar-datos` | Oculta los datos personales antes de que lleguen a la IA, de forma automática y en tu equipo |
 | `btp-proyectos` | Persistencia, entornos y CI/CD en SAP BTP Cloud Foundry |
 | `sap-ai-core` | Llamadas a modelos de SAP AI Core: token, parámetros, reintentos y streaming |
 | `consumo-ia` | Registro de tokens, coste y latencia de cada llamada a una IA |
@@ -46,6 +47,22 @@ Repite el segundo comando con `sap-btp`, `ia-apps` o `ia-local` si los necesitas
 
 `ia-local` necesita además Docker, Python y un modelo descargado. Sigue su
 [guía de instalación](plugins/ia-local/skills/delegar-local/references/instalacion.md).
+
+`base` necesita Python 3.8 o posterior para anonimizar, y Git Bash en Windows. Sin ellos verás un aviso de error
+y los datos no se ocultarán.
+
+## Protección de datos personales
+
+Al instalar `base`, Claude Code cambia correos, DNI/NIE, IBAN, tarjetas, teléfonos y números de la Seguridad
+Social por marcas como `[EMAIL_1]` antes de enviarlos a la IA.
+
+- Si tu mensaje lleva datos, no se envía y te devuelve una versión limpia para copiar.
+- **Nombres, direcciones y clientes no se detectan solos.** Apúntalos en `~/.anonimizar/terminos.txt`, uno por línea: `PERSONA: Nombre Apellido | Nombre`.
+- **No cubre** los comandos que terminan con error, los conectores (correo, Jira, bases de datos), las imágenes, los PDF ni los adjuntos.
+- La equivalencia entre marcas y datos se guarda en `~/.anonimizar/`, solo en tu equipo, y se borra a los 30 días.
+- **Con un modelo local no hace falta.** Define `ANONIMIZAR_DATOS=no` antes de abrir esa sesión, solo en esa terminal.
+
+Reduce el riesgo, pero no garantiza que no se escape nada ni sustituye las normas de protección de datos.
 
 ## Usar
 
@@ -71,7 +88,7 @@ Para que se haga solo, activa la actualización automática en `/plugin`, pesta�
 
 1. Comprueba que sirve a más de un proyecto y que no hay otra que ya lo cubra.
 2. Crea una rama y la carpeta `plugins/<plugin>/skills/<nombre>/` con su `SKILL.md`.
-3. Valida el paquete con `claude plugin validate .`
+3. Valida el paquete con `claude plugin validate .` Si tocas un script, o un hook, pasa los tests: `py -3 -m unittest discover -s tests` (`python3` en macOS y Linux).
 4. Pruébala en una sesión con `claude --plugin-dir plugins/<plugin>`: pide una tarea sin nombrar la skill y mira si se activa.
 5. Abre una Merge Request. Lo que se fusiona en `main` llega a todos.
 

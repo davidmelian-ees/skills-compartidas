@@ -8,7 +8,7 @@
     {
       "name": "base",
       "source": "./plugins/base",
-      "description": "Forma de trabajar común a todos los desarrolladores: Git, tests, documentación, base de datos, secretos y explicación de cambios"
+      "description": "Forma de trabajar común a todos los desarrolladores: Git, tests, documentación, base de datos, secretos, anonimización y explicación de cambios"
     },
     {
       "name": "sap-btp",
