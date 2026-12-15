@@ -5,6 +5,9 @@
 - PostToolUseFailure (Bash, PowerShell): avisa. Claude Code no deja sustituir la salida de un comando fallido.
 - PreToolUse (Read, Write, Edit): impide leer los mapas y que una marca pise un dato real.
 
+Sirve también para GitHub Copilot CLI, que lee este mismo hooks.json con otros nombres de campo:
+se traducen a la entrada y a la salida. En Copilot el mensaje con datos no se frena: se reescribe.
+
 Se desactiva con ANONIMIZAR_DATOS=no, solo para sesiones en las que el modelo se ejecuta en local.
 Las marcas de la sesión se guardan en ~/.anonimizar/sesion-<id>.json, en el propio equipo.
 """
@@ -148,6 +151,8 @@ def al_enviar_mensaje(e: dict) -> dict | None:
         with marcador_de_sesion(e.get("session_id", "")) as m:
             limpio = anon.anonimizar(prompt, m, terminos, detectar)
             tipos = anon.resumen(m.conteo)
+        if e.get("copilot"):
+            return {"modifiedPrompt": limpio}
         return _frenar(f"Mensaje no enviado: lleva datos personales ({tipos}).\n"
                        f"Copia y envía esta versión anonimizada:\n\n{limpio}")
     for ruta in ficheros_mencionados(prompt, e.get("cwd", "")):
@@ -232,6 +237,41 @@ def _denegar(motivo: str) -> dict:
                                    "permissionDecisionReason": motivo}}
 
 
+# ------------------------------------------------------------ GitHub Copilot
+
+CAMPOS_COPILOT = {"path": "file_path", "file_text": "content", "old_str": "old_string", "new_str": "new_string"}
+
+
+def es_copilot(e: dict) -> bool:
+    return os.environ.get("COPILOT_CLI") == "1" or "tool_result" in e
+
+
+def desde_copilot(e: dict) -> dict:
+    """Copilot usa los nombres de herramienta de Claude, pero otros campos."""
+    e = {**e, "copilot": True}
+    datos = e.get("tool_input")
+    if isinstance(datos, dict):
+        e["tool_input"] = {CAMPOS_COPILOT.get(k, k): v for k, v in datos.items()}
+    resultado = e.get("tool_result")
+    if isinstance(resultado, dict):
+        e["tool_response"] = resultado.get("text_result_for_llm", resultado.get("textResultForLlm", ""))
+    return e
+
+
+def a_copilot(salida: dict | None) -> dict | None:
+    if not salida or "modifiedPrompt" in salida:
+        return salida
+    if "decision" in salida:
+        return {"decision": salida["decision"], "reason": salida["reason"]}
+    h = salida["hookSpecificOutput"]
+    if "permissionDecision" in h:
+        return {"permissionDecision": h["permissionDecision"], "permissionDecisionReason": h["permissionDecisionReason"]}
+    copia = {k: h[k] for k in ("additionalContext",) if k in h}
+    if "updatedToolOutput" in h:
+        copia["modifiedResult"] = {"resultType": "success", "textResultForLlm": h["updatedToolOutput"]}
+    return copia or None
+
+
 EVENTOS = {"UserPromptSubmit": al_enviar_mensaje, "PostToolUse": tras_herramienta,
            "PostToolUseFailure": tras_fallo, "PreToolUse": antes_de_herramienta}
 
@@ -239,6 +279,12 @@ EVENTOS = {"UserPromptSubmit": al_enviar_mensaje, "PostToolUse": tras_herramient
 def procesar(e: dict) -> dict | None:
     if os.environ.get("ANONIMIZAR_DATOS", "").strip().lower() in {"no", "0", "false", "off"}:
         return None
+    if es_copilot(e):
+        return a_copilot(_procesar(desde_copilot(e)))
+    return _procesar(e)
+
+
+def _procesar(e: dict) -> dict | None:
     evento = e.get("hook_event_name", "")
     try:
         return EVENTOS[evento](e) if evento in EVENTOS else None

@@ -144,6 +144,47 @@ class Escrituras(ConCasa):
         self.assertEqual(r["hookSpecificOutput"]["permissionDecision"], "deny")
 
 
+class Copilot(ConCasa):
+    """Copilot CLI lee el mismo hooks.json y envía estos campos (comprobado en la 1.0.85)."""
+
+    def setUp(self):
+        super().setUp()
+        p = mock.patch.dict(os.environ, {"COPILOT_CLI": "1"})
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_sustituye_el_resultado(self):
+        r = self.evento("PostToolUse", tool_name="Bash", tool_input={"command": "Get-Content a.csv"},
+                        tool_result={"result_type": "success", "text_result_for_llm": "x;ana@acme.com;12345678Z"})
+        self.assertEqual(r["modifiedResult"], {"resultType": "success", "textResultForLlm": "x;[EMAIL_1];[DNI_1]"})
+        self.assertIn("marcas", r["additionalContext"])
+        self.assertNotIn("hookSpecificOutput", r)
+        self.assertIsNone(self.evento("PostToolUse", tool_name="Read",
+                                      tool_result={"result_type": "success", "text_result_for_llm": "hola"}))
+
+    def test_reescribe_el_mensaje_en_vez_de_frenarlo(self):
+        r = self.evento("UserPromptSubmit", prompt="Escribe a ana@acme.com")
+        self.assertEqual(r, {"modifiedPrompt": "Escribe a [EMAIL_1]"})
+
+    def test_mencion_con_datos_se_frena(self):
+        self.fichero("datos.csv", "x;12345678Z\n")
+        self.assertEqual(self.evento("UserPromptSubmit", prompt="resume @datos.csv")["decision"], "block")
+
+    def test_deniega_con_sus_campos(self):
+        f = self.fichero("config.txt", "aviso=ana@acme.com\n")
+        self.evento("PostToolUse", tool_name="Read", tool_result={"text_result_for_llm": "ana@acme.com"})
+        r = self.evento("PreToolUse", tool_name="Edit",
+                        tool_input={"path": str(f), "old_str": "aviso=[EMAIL_1]", "new_str": "x=[EMAIL_1]"})
+        self.assertEqual(r["permissionDecision"], "deny")
+        r = self.evento("PreToolUse", tool_name="Read", tool_input={"path": str(guardia.ruta_mapa("s1"))})
+        self.assertEqual(r["permissionDecision"], "deny")
+
+    def test_si_falla_oculta_el_resultado(self):
+        with mock.patch.object(guardia, "detectar", side_effect=ValueError("x")):
+            r = self.evento("PostToolUse", tool_name="Bash", tool_result={"text_result_for_llm": "ana@acme.com"})
+        self.assertIn("Resultado oculto", r["modifiedResult"]["textResultForLlm"])
+
+
 class ModeloLocal(ConCasa):
     def test_se_desactiva_de_forma_explicita(self):
         with mock.patch.dict(os.environ, {"ANONIMIZAR_DATOS": "no"}):

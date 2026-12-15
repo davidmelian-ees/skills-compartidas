@@ -51,14 +51,31 @@ Repite el segundo comando con `sap-btp`, `ia-apps` o `ia-local` si los necesitas
 `base` necesita Python 3.8 o posterior para anonimizar, y Git Bash en Windows. Sin ellos verás un aviso de error
 y los datos no se ocultarán.
 
+### Con GitHub Copilot CLI
+
+Copilot CLI lee este mismo catálogo: las skills y la anonimización funcionan igual.
+
+```powershell
+copilot plugin marketplace add davidmelian-ees/skills-compartidas
+```
+
+```powershell
+copilot plugin install base@skills-compartidas
+```
+
+Probado con Copilot CLI 1.0.85 en Windows. En la extensión de VS Code no está probado y, según su
+documentación, los hooks de un plugin solo se ejecutan si un administrador lo permite. El agente de Copilot
+en la nube no carga plugins.
+
 ## Protección de datos personales
 
-Al instalar `base`, Claude Code cambia correos, DNI/NIE, IBAN, tarjetas, teléfonos y números de la Seguridad
+Al instalar `base`, Claude Code o Copilot CLI cambian correos, DNI/NIE, IBAN, tarjetas, teléfonos y números de la Seguridad
 Social por marcas como `[EMAIL_1]` antes de enviarlos a la IA.
 
-- Si tu mensaje lleva datos, no se envía y te devuelve una versión limpia para copiar.
+- Si tu mensaje lleva datos, en Claude Code no se envía y te devuelve una versión limpia para copiar. En Copilot se envía ya anonimizado.
 - **Nombres, direcciones y clientes no se detectan solos.** Apúntalos en `~/.anonimizar/terminos.txt`, uno por línea: `PERSONA: Nombre Apellido | Nombre`.
-- **No cubre** los comandos que terminan con error, los conectores (correo, Jira, bases de datos), las imágenes, los PDF ni los adjuntos.
+- **No cubre** los conectores (correo, Jira, bases de datos), las imágenes, los PDF ni los adjuntos.
+- En Claude Code tampoco cubre los comandos que terminan con error. En Copilot sí.
 - La equivalencia entre marcas y datos se guarda en `~/.anonimizar/`, solo en tu equipo, y se borra a los 30 días.
 - **Con un modelo local no hace falta.** Define `ANONIMIZAR_DATOS=no` antes de abrir esa sesión, solo en esa terminal.
 
