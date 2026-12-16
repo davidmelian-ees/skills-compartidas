@@ -14,7 +14,7 @@ instalación están en `README.md`.
 
 ## Decisiones
 
-- **Cuatro plugins y no uno:** la descripción de cada skill ocupa contexto en todas las sesiones, así que cada persona instala solo lo suyo.
+- **Un plugin por tema y no uno solo:** la descripción de cada skill ocupa contexto en todas las sesiones, así que cada persona instala solo lo suyo.
 - **Sin `version` en `plugin.json`:** así cada commit en `main` cuenta como novedad. Con versión fija, los cambios no llegan hasta subirla. El aviso de `claude plugin validate` es esperado.
 - **`ia-local` usa `LOCAL_AI_PYTHON`:** en Windows, `python` suele ser el acceso directo a la Microsoft Store.
 - **Hooks de `ia-local`:** las herramientas de un plugin se llaman `mcp__plugin_ia-local_local-ai__*`, por eso el filtro es `mcp__.*local-ai__.*`.
