@@ -11,6 +11,11 @@
       "description": "Forma de trabajar común a todos los desarrolladores: Git, tests, documentación, base de datos, secretos, anonimización y explicación de cambios"
     },
     {
+      "name": "analisis",
+      "source": "./plugins/analisis",
+      "description": "Análisis funcional: requisitos a partir de la transcripción de una reunión y plan de desarrollo paso a paso a partir de esos requisitos"
+    },
+    {
       "name": "sap-btp",
       "source": "./plugins/sap-btp",
       "description": "Aplicaciones en SAP BTP Cloud Foundry: persistencia, entornos, CI/CD con tests y llamadas a SAP AI Core"

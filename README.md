@@ -12,11 +12,12 @@ Las skills van agrupadas en plugins. Cada persona instala solo los que necesita.
 
 - **`base`, para todos:** la forma común de trabajar. Git, tests, documentación, cambios de base de datos,
   secretos y anonimización de datos personales antes de usar la IA.
-- **Específicos:** `sap-btp`, `ia-apps` e `ia-local`, para quien trabaje en esos temas.
+- **Específicos:** `analisis`, `sap-btp`, `ia-apps` e `ia-local`, para quien trabaje en esos temas.
 
 | Plugin | Para quién | Skills |
 |---|---|---|
 | `base` | Todos los desarrolladores | `flujo-git`, `tests-unitarios`, `explicar-cambios`, `documentar-proyecto`, `cambios-bd`, `secretos`, `anonimizar-datos` |
+| `analisis` | Quien prepare requisitos o planifique desarrollos | `requisitos-funcionales`, `plan-desarrollo` |
 | `sap-btp` | Quien trabaje en SAP BTP | `btp-proyectos`, `sap-ai-core` |
 | `ia-apps` | Quien haga aplicaciones con IA | `consumo-ia`, `rag-pgvector` |
 | `ia-local` | Quien quiera ahorrar tokens con un modelo en su equipo | `delegar-local` |
@@ -30,6 +31,8 @@ Las skills van agrupadas en plugins. Cada persona instala solo los que necesita.
 | `cambios-bd` | Migraciones de PostgreSQL seguras y documentadas |
 | `secretos` | Evita que las credenciales acaben en Git o en los logs, y qué hacer si ya están |
 | `anonimizar-datos` | Oculta los datos personales antes de que lleguen a la IA, de forma automática y en tu equipo |
+| `requisitos-funcionales` | Documento funcional a partir de la transcripción de una reunión: alcance por fases, requisitos, decisiones pendientes y riesgos |
+| `plan-desarrollo` | Plan de desarrollo paso a paso a partir de los requisitos: qué tocar, en qué orden y cómo comprobarlo |
 | `btp-proyectos` | Persistencia, entornos y CI/CD en SAP BTP Cloud Foundry |
 | `sap-ai-core` | Llamadas a modelos de SAP AI Core: token, parámetros, reintentos y streaming |
 | `consumo-ia` | Registro de tokens, coste y latencia de cada llamada a una IA |
@@ -51,7 +54,7 @@ claude plugin marketplace add https://github.com/davidmelian-ees/skills-comparti
 claude plugin install base@skills-compartidas
 ```
 
-Repite el segundo comando con `sap-btp`, `ia-apps` o `ia-local` si los necesitas, y reinicia Claude Code.
+Repite el segundo comando con `analisis`, `sap-btp`, `ia-apps` o `ia-local` si los necesitas, y reinicia Claude Code.
 
 `ia-local` necesita además Docker, Python y un modelo descargado. Sigue su
 [guía de instalación](plugins/ia-local/skills/delegar-local/references/instalacion.md).
@@ -71,7 +74,7 @@ copilot plugin marketplace add davidmelian-ees/skills-compartidas
 copilot plugin install base@skills-compartidas
 ```
 
-Repite el segundo comando con `sap-btp` o `ia-apps` si los necesitas. `ia-local` solo está probado en Claude Code.
+Repite el segundo comando con `analisis`, `sap-btp` o `ia-apps` si los necesitas. `ia-local` solo está probado en Claude Code.
 
 Probado con Copilot CLI 1.0.85 en Windows. En la extensión de VS Code no está probado y, según su
 documentación, los hooks de un plugin solo se ejecutan si un administrador lo permite. El agente de Copilot
