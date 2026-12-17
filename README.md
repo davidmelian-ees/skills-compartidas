@@ -31,7 +31,7 @@ Las skills van agrupadas en plugins. Cada persona instala solo los que necesita.
 | `cambios-bd` | Migraciones de PostgreSQL seguras y documentadas |
 | `secretos` | Evita que las credenciales acaben en Git o en los logs, y qué hacer si ya están |
 | `anonimizar-datos` | Oculta los datos personales antes de que lleguen a la IA, de forma automática y en tu equipo |
-| `requisitos-funcionales` | Documento funcional a partir de la transcripción de una reunión: alcance por fases, requisitos, decisiones pendientes y riesgos |
+| `requisitos-funcionales` | Documento funcional a partir de la transcripción de una reunión, o haciéndote preguntas si no la tienes: alcance por fases, requisitos, decisiones pendientes y riesgos |
 | `plan-desarrollo` | Plan de desarrollo paso a paso a partir de los requisitos: qué tocar, en qué orden y cómo comprobarlo |
 | `btp-proyectos` | Persistencia, entornos y CI/CD en SAP BTP Cloud Foundry |
 | `sap-ai-core` | Llamadas a modelos de SAP AI Core: token, parámetros, reintentos y streaming |

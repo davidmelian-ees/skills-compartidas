@@ -1,14 +1,28 @@
 ---
 name: requisitos-funcionales
-description: Redacta el documento funcional de una petición a partir de la transcripción o las notas de una reunión con el cliente - objetivo, alcance por fases, requisitos RF numerados, decisiones pendientes, supuestos, dependencias y riesgos. Úsala cuando pasen una transcripción (Teams, Meet, .vtt, .docx, .txt) o un acta y pidan "requisitos funcionales", "documento funcional", "análisis funcional", "qué ha pedido el cliente" o "sácame el alcance".
+description: Redacta el documento funcional de una petición a partir de la transcripción o las notas de una reunión con el cliente, o entrevistando a la persona con preguntas si no las tiene - objetivo, alcance por fases, requisitos RF numerados, decisiones pendientes, supuestos, dependencias y riesgos. Úsala cuando pasen una transcripción (Teams, Meet, .vtt, .docx, .txt) o un acta, o pidan ayuda para "redactar los requisitos", "requisitos funcionales", "documento funcional", "análisis funcional", "qué ha pedido el cliente" o "sácame el alcance".
 ---
 
 # Requisitos funcionales desde una reunión
 
 El documento sirve para que el cliente valide el alcance antes de estimar. Cada línea tiene que poder
-defenderse con lo que se dijo en la reunión.
+defenderse con lo que se dijo en la reunión o con lo que ha respondido la persona.
 
-## Antes de leer la transcripción
+## Tres formas de empezar
+
+- **Con transcripción o acta:** extrae primero. Después pregunta solo lo que falte.
+- **Con notas sueltas:** igual, pero espera más huecos.
+- **Sin nada:** entrevista a la persona con [references/preguntas.md](references/preguntas.md) y redacta con sus respuestas.
+
+## Cómo preguntar
+
+- En rondas de tres a cinco preguntas, en el orden del documento: primero qué y para quién, luego cómo funciona, los límites y lo que puede salir mal.
+- Si tienes una herramienta para preguntar con opciones, úsala; si no, numera las preguntas en el mensaje.
+- Propón respuestas probables sacadas del contexto, y deja siempre la salida "no lo sé, lo pregunto al cliente": el punto pasa a decisión pendiente.
+- Separa lo que sabe la persona de lo que solo puede decidir el cliente. Lo segundo no se lo preguntes a ella: va a las preguntas para el cliente.
+- Para cuando tengas lo necesario para el borrador. Enséñalo y pregunta por lo que más dudas generó, en lugar de alargar la entrevista.
+
+## Antes de leer una transcripción
 
 1. **Anonimiza.** Las transcripciones llevan el nombre de cada participante y, a menudo, teléfonos o correos. Sigue la skill `anonimizar-datos`: los nombres solo se ocultan si están en la lista de términos.
 2. Si viene en `.docx`, `.vtt` o `.pdf`, conviértela a texto en el equipo antes de anonimizarla.

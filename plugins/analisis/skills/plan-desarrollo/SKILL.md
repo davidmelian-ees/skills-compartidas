@@ -13,6 +13,7 @@ empieza a programar hasta que la persona lo aprueba.
 1. Lee el documento entero: requisitos, alcance, decisiones pendientes, supuestos y riesgos.
 2. Planifica solo la fase que se va a desarrollar (por defecto, la Fase 1). Lo de otras fases y lo de "fuera de alcance" no entra.
 3. Anota lo que falta para programar: un requisito ambiguo, un caso sin definir (qué pasa si falla, si ya existe), una decisión del cliente aún abierta. **No lo decidas tú.** El paso afectado queda bloqueado, o se planifica con las dos opciones si son baratas.
+4. Antes de escribir el plan, pregunta a la persona en una sola ronda, con opciones si puedes, solo lo que no esté en el documento ni en el código: qué fase se desarrolla, en qué repositorio y rama, restricciones técnicas (versión, librerías permitidas, ventanas de despliegue) y si hay que dejar fuera algo del documento. Lo que dependa del cliente no se le pregunta: queda bloqueado.
 
 ## 2. Mira el código antes de planificar
 
